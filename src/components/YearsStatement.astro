@@ -1,0 +1,268 @@
+---
+import { site } from '../data/site';
+import Tbc from './Tbc.astro';
+
+const tens = ['0', '1', '2'];
+const ones = [...'0123456789', ...'01234'];
+---
+
+<section class="years on-dark grain" data-surface="dark" aria-labelledby="years-title" data-years>
+  <div class="years__grid wrap">
+    <h2 class="years__num" id="years-title">
+      <span class="sr-only">24+ years styling.</span>
+      <span class="years__digits" aria-hidden="true">
+        <span class="odo"><span class="odo__col" data-odo="2" data-len="3">{tens.map((d) => <span>{d}</span>)}</span></span>
+        <span class="odo"><span class="odo__col" data-odo="14" data-len="15">{ones.map((d) => <span>{d}</span>)}</span></span>
+        <span class="years__plus">+</span>
+      </span>
+    </h2>
+
+    <div class="years__copy">
+      <p class="years__lead" data-wipe>
+        Years styling. A lifetime of showing and breeding German shepherds and poodles. All of it goes into the dog on your couch.
+      </p>
+      <p class="years__own">
+        <span class="label">In her own words</span>
+        <span class="hand">“{site.ownWords}”</span>
+      </p>
+    </div>
+  </div>
+
+  <dl class="strip wrap">
+    <div class="strip__item">
+      <dt class="label">Google</dt>
+      <dd>
+        <span class="strip__big nums">{site.rating.google.score}<span class="strip__star">★</span></span>
+        <span class="strip__sub">from {site.rating.google.count} reviews</span>
+      </dd>
+    </div>
+    <div class="strip__item">
+      <dt class="label">Facebook</dt>
+      <dd>
+        <span class="strip__big nums">{site.rating.facebook.recommend}%</span>
+        <span class="strip__sub">recommend, from {site.rating.facebook.count} reviews</span>
+      </dd>
+    </div>
+    <div class="strip__item">
+      <dt class="label">Campbelltown hours</dt>
+      <dd>
+        <span class="strip__big">{site.hours.short}</span>
+        <span class="strip__sub">9am–4pm {site.hours.confirm && <Tbc>{site.hours.confirm}</Tbc>}</span>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  .years {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    gap: var(--s-6);
+    padding-block: var(--s-7) var(--s-5);
+    background:
+      radial-gradient(40% 50% at 18% 52%, rgb(239 229 211 / 0.05), transparent 70%),
+      var(--studio);
+    border-top: 1px solid var(--hair);
+  }
+  .years__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .years__num {
+    font-size: max(30vw, 9.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    font-variation-settings: 'opsz' 96;
+    margin-left: -0.04em;
+  }
+  .years__digits {
+    display: flex;
+    align-items: flex-start;
+  }
+  .odo {
+    display: block;
+    height: 0.86em;
+    overflow: hidden;
+  }
+  .odo__col {
+    display: block;
+  }
+  .odo__col > span {
+    display: block;
+    height: 0.86em;
+    line-height: 0.86;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .years__plus {
+    font-style: italic;
+    font-size: 0.48em;
+    line-height: 1;
+    margin-left: 0.02em;
+    color: var(--blush);
+  }
+
+  .years__copy {
+    display: grid;
+    gap: var(--s-4);
+    align-content: end;
+  }
+  .years__lead {
+    font-family: var(--f-display);
+    font-size: clamp(1.7rem, 2.6vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .years__lead :global(.wl) {
+    padding-bottom: 0.08em;
+  }
+  .years__own {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--coat-70);
+    max-width: 30ch;
+  }
+  .years__own .label {
+    color: var(--coat-50);
+  }
+  .years__own .hand {
+    font-size: 1.45rem;
+    rotate: -1.5deg;
+    transform-origin: left;
+  }
+
+  /* a ruled strip, not cards */
+  .strip {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    margin: 0;
+  }
+  .strip__item {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--hair);
+  }
+  .strip__item:last-child {
+    border-bottom: 1px solid var(--hair);
+  }
+  .strip dt {
+    color: var(--coat-50);
+  }
+  .strip dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.8rem;
+  }
+  .strip__big {
+    font-family: var(--f-display);
+    font-size: 2.1rem;
+    line-height: 1;
+  }
+  .strip__star {
+    font-family: var(--f-body);
+    font-size: 0.6em;
+    margin-left: 0.08em;
+    vertical-align: 0.25em;
+  }
+  .strip__sub {
+    color: var(--coat-70);
+    font-size: 15px;
+  }
+
+  @media (min-width: 900px) {
+    .years__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: end;
+    }
+    .years__num {
+      grid-column: 1 / 8;
+    }
+    .years__copy {
+      grid-column: 8 / 13;
+      padding-bottom: 4vw;
+    }
+    .strip {
+      grid-template-columns: 1.1fr 1.3fr 1fr;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+    .strip__item,
+    .strip__item:last-child {
+      grid-template-columns: 1fr;
+      border: 0;
+      padding: var(--s-3) var(--s-4) var(--s-3) 0;
+    }
+    .strip__item + .strip__item {
+      border-left: 1px solid var(--hair);
+      padding-left: var(--s-4);
+    }
+  }
+</style>
+
+<script>
+  import { gsap, SplitText, onPage, prefersReduced, loadScrollTrigger, whenNear, reducedFade } from '../scripts/motion';
+
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-years]');
+    if (!root) return;
+    const cols = [...root.querySelectorAll<HTMLElement>('[data-odo]')];
+    const lead = root.querySelector<HTMLElement>('[data-wipe]')!;
+    const final = (c: HTMLElement) => (-Number(c.dataset.odo) / Number(c.dataset.len)) * 100;
+
+    if (prefersReduced()) {
+      cols.forEach((c) => gsap.set(c, { yPercent: final(c) }));
+      return reducedFade([root.querySelector('.years__grid')!]);
+    }
+
+    let ctx: gsap.Context | null = null;
+    let split: SplitText | null = null;
+    const stop = whenNear(root, async () => {
+      const ScrollTrigger = await loadScrollTrigger();
+      ctx = gsap.context(() => {
+        // each digit is an odometer column that rolls in with the scroll
+        gsap.to(cols, {
+          yPercent: (_i: number, c: HTMLElement) => final(c),
+          ease: 'none',
+          scrollTrigger: { trigger: root, start: 'top 85%', end: 'center 55%', scrub: 0.6 },
+        });
+
+        split = SplitText.create(lead, {
+          type: 'lines',
+          linesClass: 'wl',
+          autoSplit: true,
+          onSplit(self) {
+            return gsap.fromTo(
+              self.lines,
+              { clipPath: 'inset(0 100% 0 0)' },
+              {
+                clipPath: 'inset(0 0% 0 0)',
+                duration: 1.1,
+                ease: 'expo.out',
+                stagger: 0.12,
+                scrollTrigger: { trigger: lead, start: 'top 78%', once: true },
+              },
+            );
+          },
+        });
+      }, root);
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      stop();
+      split?.revert();
+      ctx?.revert();
+    };
+  });
+</script>

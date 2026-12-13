@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Rosette from '../components/Rosette.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Scratched from the class | ${site.short}`} noindex loader={false}>
+  <Nav home={false} />
+  <main id="main" class="lost on-dark grain" data-surface="dark">
+    <div class="lost__in wrap">
+      <span class="lost__rz" aria-hidden="true"><Rosette size="100%" /></span>
+      <p class="label lost__no">No. 404 · Withdrawn</p>
+      <h1 class="lost__title">Scratched from <em>the class.</em></h1>
+      <p class="lost__copy">This page isn’t in the programme. The ring is this way.</p>
+      <a class="u-link u-link--on lost__home" href="/">Back to the ring <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .lost {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: calc(var(--nav-h) + var(--s-5)) var(--s-6);
+  }
+  .lost__in {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+  }
+  .lost__rz {
+    width: clamp(110px, 16vw, 180px);
+    animation: spin 9s linear infinite;
+    margin-bottom: var(--s-3);
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .lost__no {
+    color: var(--coat-50);
+  }
+  .lost__title {
+    font-size: clamp(3.4rem, 10vw, 9rem);
+    max-width: 11ch;
+  }
+  .lost__title em {
+    font-style: italic;
+  }
+  .lost__copy {
+    color: var(--coat-70);
+    max-width: 34ch;
+  }
+  .lost__home {
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+// A visible, designed [CONFIRM …] placeholder. Search the code for <Tbc to find every one.
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+---
+
+<span class:list={['tbc', cls]} data-confirm>[Confirm: <slot />]</span>

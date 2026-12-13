@@ -1,0 +1,398 @@
+---
+import { site } from '../data/site';
+import Photo from './Photo.astro';
+import Tbc from './Tbc.astro';
+---
+
+<section class="venues on-dark" id="visit" data-surface="dark" aria-labelledby="venues-title" data-venues>
+  <header class="venues__head wrap">
+    <h2 id="venues-title" class="venues__title">Find <em>us.</em></h2>
+    <p class="venues__sub">
+      Two venues, one groomer. <span class="label">Their Facebook: “now located at Campbelltown and Elizabeth Vale.”</span>
+    </p>
+  </header>
+
+  <div class="venues__grid wrap">
+    {
+      site.locations.map((l, i) => (
+        <article class:list={['venue', `venue--${i + 1}`]} data-venue data-cursor="View" tabindex="0" aria-label={`${l.name} venue`}>
+          <div class="venue__bg" aria-hidden="true">
+            <Photo
+              name={l.photo}
+              alt=""
+              label={`the salon at ${l.name}`}
+              ratio="16/9"
+              sizes="(min-width: 900px) 50vw, 92vw"
+              widths={[480, 800, 1200]}
+              no={i === 0 ? '6' : '—'}
+            />
+          </div>
+          <div class="venue__shade" aria-hidden="true" />
+          <div class="venue__body">
+            <p class="label venue__ring">Venue {i === 0 ? 'A' : 'B'}</p>
+            <h3 class="venue__name">{l.name}</h3>
+            <dl class="venue__dl">
+              <div>
+                <dt class="label">Address</dt>
+                <dd>
+                  {l.street ? (
+                    <>
+                      {l.street}, {l.suburb} {l.state} {l.postcode}
+                    </>
+                  ) : (
+                    <>
+                      {l.suburb} {l.state}
+                    </>
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt class="label">Hours</dt>
+                <dd>{l.hours ?? 'Ring to check'}</dd>
+              </div>
+            </dl>
+            {l.confirm && <Tbc>{l.confirm}</Tbc>}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="venues__foot wrap">
+    <div class="map" data-map>
+      <button class="map__poster" type="button" data-map-load data-cursor="View">
+        <span class="map__lines" aria-hidden="true"></span>
+        <span class="map__pin" aria-hidden="true"></span>
+        <span class="hand map__note">Shop 6/36 Hambledon Rd</span>
+        <span class="label map__cta">Load the map</span>
+      </button>
+    </div>
+
+    <div class="venues__info">
+      <ul class="badges" aria-label="Access">
+        {site.access.map((a) => <li class="label">{a}</li>)}
+      </ul>
+      <p class="venues__links">
+        <a class="u-link u-link--on" href={site.maps.url} target="_blank" rel="noopener">
+          Get directions <span aria-hidden="true">→</span>
+        </a>
+        <a class="u-link u-link--on" href={site.social.facebook} target="_blank" rel="noopener">
+          The Spoilt Dog on Facebook <span aria-hidden="true">→</span>
+        </a>
+      </p>
+      <p class="venues__call">
+        <span class="label">Or just ring</span>
+        <a href={site.phone.href} class="nums">{site.phone.display}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .venues {
+    position: relative;
+    padding-block: var(--s-6) var(--s-7);
+    border-top: 1px solid var(--hair);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1400px;
+  }
+  .venues__head {
+    display: grid;
+    gap: var(--s-2);
+    margin-bottom: var(--s-5);
+  }
+  .venues__title {
+    font-size: clamp(3.4rem, 8vw, 8rem);
+  }
+  .venues__title em {
+    font-style: italic;
+  }
+  .venues__sub {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 19px;
+    max-width: 30rem;
+  }
+  .venues__sub .label {
+    color: var(--coat-50);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+    font-size: 13px;
+  }
+
+  .venues__grid {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .venue {
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    display: grid;
+    align-content: end;
+    background: var(--studio-2);
+    border: 1px solid var(--hair);
+    isolation: isolate;
+  }
+  .venue__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .venue__bg :global(.photo) {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .venue__bg :global(.photo img) {
+    filter: sepia(0.3) saturate(0.85) brightness(0.55);
+  }
+  /* touch / small screens: everything visible, no spotlight */
+  .venue__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(20 18 17 / 0.92) 30%, rgb(20 18 17 / 0.35));
+  }
+  .venue__body {
+    padding: var(--s-4) var(--s-3);
+    display: grid;
+    gap: var(--s-2);
+    justify-items: start;
+  }
+  .venue__ring {
+    color: var(--coat-50);
+  }
+  .venue__name {
+    font-size: clamp(2.6rem, 5vw, 4.8rem);
+  }
+  .venue--2 .venue__name {
+    font-style: italic;
+  }
+  .venue__dl {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: var(--s-2);
+  }
+  .venue__dl div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .venue__dl dt {
+    color: var(--coat-50);
+  }
+  .venue__dl dd {
+    font-size: 18px;
+  }
+
+  /* ---------- map + info ---------- */
+  .venues__foot {
+    display: grid;
+    gap: var(--s-5);
+    margin-top: var(--s-5);
+  }
+  .map {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--studio-2);
+    border: 1px solid var(--hair);
+    overflow: hidden;
+  }
+  .map :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: sepia(0.3) saturate(0.85);
+  }
+  .map__poster {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.8rem;
+    color: var(--coat);
+  }
+  /* a drawn street plan, not a screenshot */
+  .map__lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.22;
+    background:
+      linear-gradient(28deg, transparent 49.6%, var(--coat) 49.6% 50.4%, transparent 50.4%),
+      linear-gradient(-62deg, transparent 49.7%, var(--coat) 49.7% 50.3%, transparent 50.3%) 0 0 / 100% 100%,
+      linear-gradient(98deg, transparent 69.8%, var(--coat) 69.8% 70.2%, transparent 70.2%),
+      repeating-linear-gradient(0deg, transparent 0 46px, rgb(239 229 211 / 0.25) 46px 47px),
+      repeating-linear-gradient(90deg, transparent 0 46px, rgb(239 229 211 / 0.25) 46px 47px);
+  }
+  .map__pin {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--claret);
+    box-shadow: 0 0 0 6px rgb(158 42 47 / 0.25);
+  }
+  .map__note {
+    position: relative;
+    font-size: 1.5rem;
+    rotate: -3deg;
+  }
+  .map__cta {
+    position: relative;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+  }
+
+  .venues__info {
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .badges li {
+    border: 1px solid var(--hair);
+    padding: 0.7em 1em;
+    color: var(--coat);
+  }
+  .venues__links {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: start;
+  }
+  .venues__links a {
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .venues__call {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .venues__call .label {
+    color: var(--coat-50);
+  }
+  .venues__call a {
+    font-family: var(--f-display);
+    font-size: 2.2rem;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  @media (min-width: 900px) {
+    .venues__head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: end;
+    }
+    .venues__title {
+      grid-column: 1 / 7;
+    }
+    .venues__sub {
+      grid-column: 8 / 13;
+    }
+    .venues__grid {
+      grid-template-columns: 7fr 5fr;
+      align-items: start;
+    }
+    .venue {
+      min-height: 520px;
+    }
+    .venue--2 {
+      margin-top: var(--s-6);
+      min-height: 460px;
+    }
+    .venues__foot {
+      grid-template-columns: 7fr 5fr;
+      column-gap: var(--s-4);
+      align-items: start;
+    }
+    .map {
+      margin-top: calc(var(--s-6) * -1);
+      aspect-ratio: 16 / 10;
+    }
+    .venue__body {
+      padding: var(--s-5) var(--s-4);
+    }
+  }
+
+  /* desktop: the cursor casts a spotlight over the darkened card */
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .venue__shade {
+      z-index: 1;
+      background: rgb(20 18 17 / 0.86);
+      -webkit-mask-image: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 130%), transparent 0%, transparent 35%, #000 100%);
+      mask-image: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 130%), transparent 0%, transparent 35%, #000 100%);
+      pointer-events: none;
+      transition: opacity 0.45s;
+    }
+    .venue__name {
+      position: relative;
+      z-index: 2;
+    }
+    .venue:focus-within .venue__shade {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import { onPage, prefersReduced, isFinePointer, isDesktop } from '../scripts/motion';
+
+  const EMBED = 'https://maps.google.com/maps?q=-34.8801,138.6677&z=16&output=embed';
+
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-venues]');
+    if (!root) return;
+    const kill: Array<() => void> = [];
+
+    // click-to-load map: keeps the demo light
+    const btn = root.querySelector<HTMLButtonElement>('[data-map-load]');
+    if (btn) {
+      const load = () => {
+        const f = document.createElement('iframe');
+        f.src = EMBED;
+        f.title = 'Map: The Spoilt Dog, Shop 6/36 Hambledon Rd, Campbelltown SA 5074';
+        f.loading = 'lazy';
+        f.referrerPolicy = 'no-referrer-when-downgrade';
+        btn.replaceWith(f);
+      };
+      btn.addEventListener('click', load, { once: true });
+    }
+
+    // spotlight follows the pointer inside each card
+    if (isFinePointer() && isDesktop() && !prefersReduced()) {
+      root.querySelectorAll<HTMLElement>('[data-venue]').forEach((card) => {
+        let raf = 0;
+        const move = (e: PointerEvent) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+          });
+        };
+        const leave = () => {
+          card.style.removeProperty('--mx');
+          card.style.removeProperty('--my');
+        };
+        card.addEventListener('pointermove', move);
+        card.addEventListener('pointerleave', leave);
+        kill.push(() => {
+          card.removeEventListener('pointermove', move);
+          card.removeEventListener('pointerleave', leave);
+        });
+      });
+    }
+    return () => kill.forEach((k) => k());
+  });
+</script>

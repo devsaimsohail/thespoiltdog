@@ -1,0 +1,119 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+// Same file Vite emits for the @font-face in tokens.css, so the preload is reused.
+import bodoniUrl from '../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2?url';
+import { site } from '../data/site';
+import Cursor from '../components/Cursor.astro';
+import RingLoader from '../components/RingLoader.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  loader?: boolean;
+}
+const { title = site.title, description = site.description, noindex = false, loader = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
+const cb = site.locations[0];
+
+// No aggregateRating on purpose: self-served review markup is not eligible, and we never fake it.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${Astro.site}#business`,
+  name: site.name,
+  alternateName: site.short,
+  description: site.description,
+  url: Astro.site?.toString(),
+  telephone: site.phone.tel,
+  email: site.email.address,
+  image: ogImage.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: cb.street,
+    addressLocality: cb.suburb,
+    addressRegion: cb.state,
+    postalCode: cb.postcode,
+    addressCountry: 'AU',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.maps.lat, longitude: site.maps.lng },
+  hasMap: site.maps.url,
+  openingHours: site.hours.schema,
+  sameAs: [site.social.facebook],
+  knowsAbout: ['Dog grooming', 'Breed-profile grooming', 'Dog styling', 'Puppy grooming', 'Nail clipping'],
+};
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#141211" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={bodoniUrl} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.short} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_AU" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- decide before first paint: JS on? has the ring loader played this session? -->
+    <script is:inline data-astro-rerun define:vars={{ loader }}>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem('tsd:ring') === '1';
+        } catch (e) {}
+        if (loader && !seen && !reduced) {
+          d.classList.add('ring-on');
+          // failsafe: never leave anyone behind a black screen
+          setTimeout(function () {
+            if (d.classList.contains('ring-on')) {
+              d.classList.remove('ring-on');
+              d.classList.add('ring-failsafe');
+            }
+          }, 4500);
+        }
+      })();
+    </script>
+
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {loader && <RingLoader />}
+    <Cursor />
+    <slot />
+
+    <script>
+      import { onPage } from '../scripts/motion';
+      import { startLenis, stopLenis } from '../scripts/lenis';
+      import { startCursor, stopCursor } from '../scripts/cursor';
+
+      onPage(() => {
+        startLenis();
+        startCursor();
+        return () => {
+          stopLenis();
+          stopCursor();
+        };
+      });
+    </script>
+  </body>
+</html>

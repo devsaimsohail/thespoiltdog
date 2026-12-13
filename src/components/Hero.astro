@@ -1,0 +1,438 @@
+---
+import { site } from '../data/site';
+import Photo from './Photo.astro';
+import Armband from './Armband.astro';
+import Rosette from './Rosette.astro';
+
+const sealText = `${site.rating.google.score} ★ on Google · ${site.rating.google.count} reviews · `;
+---
+
+<section class="hero on-dark grain" id="top" data-surface="dark" aria-labelledby="hero-title">
+  <div class="hero__grid wrap">
+    <p class="hero__kicker label">
+      <span>Ring-side programme</span>
+      <span class="hero__dots" aria-hidden="true"></span>
+      <span>Adelaide</span>
+    </p>
+
+    <h1 class="hero__title" id="hero-title" data-hero-title>
+      <span class="ul">Show-ring</span> polish <br class="br" />for the <em>dog on</em> <br class="br" /><em>your couch.</em>
+    </h1>
+
+    <div class="hero__media" data-hero-media>
+      <div class="hero__stack" data-stack data-cursor="View">
+        <Photo
+          name="hero-stack"
+          alt="A black standard poodle on the grooming table after a groom"
+          focus="50% 28%"
+          label="freshly groomed poodle on the table, studio light"
+          ratio="4/5"
+          eager
+          sizes="(min-width: 1024px) 36vw, 78vw"
+          no="07"
+        />
+        <span class="hero__band" data-band><Armband no="07" size="sm" tilt={-4} /></span>
+      </div>
+      <span class="hero__table" data-table aria-hidden="true"></span>
+    </div>
+
+    <div class="hero__copy">
+      <p class="hero__sub">{site.description}</p>
+      <div class="hero__actions">
+        <a class="u-link u-link--on hero__book" href="#entry" data-cursor="Book">Book a groom <span aria-hidden="true">→</span></a>
+        <a class="hero__phone" href={site.phone.href} data-cursor="Call">
+          <span class="label">Ring Elisa</span>
+          <span class="hero__num nums">{site.phone.display}</span>
+        </a>
+      </div>
+    </div>
+
+    <a class="seal" href={site.maps.url} target="_blank" rel="noopener" data-cursor="View">
+      <span class="sr-only">Rated {site.rating.google.score} out of 5 from {site.rating.google.count} Google reviews (opens Google Maps)</span>
+      <svg class="seal__ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <path id="seal-path" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"></path>
+        </defs>
+        <text>
+          <textPath href="#seal-path" textLength="510" lengthAdjust="spacing">{sealText}{sealText}</textPath>
+        </text>
+      </svg>
+      <span class="seal__rz"><Rosette size="100%" tails={false} centre={site.rating.google.score} /></span>
+    </a>
+
+    <p class="hero__vert label" aria-hidden="true">Campbelltown · Elizabeth Vale</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    padding-top: calc(var(--nav-h) + var(--s-4));
+    padding-bottom: var(--s-6);
+    overflow: clip;
+    /* the studio: one soft pool of light on a matte backdrop */
+    background:
+      radial-gradient(55% 60% at 72% 42%, rgb(239 229 211 / 0.07), transparent 70%),
+      var(--studio);
+  }
+  .hero__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--s-4);
+  }
+
+  .hero__kicker {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    color: var(--coat-70);
+    max-width: 30rem;
+  }
+  .hero__dots {
+    flex: 1;
+    border-bottom: 1.5px dotted var(--coat-50);
+    translate: 0 -0.25em;
+  }
+
+  /* ---------- headline ---------- */
+  .hero__title {
+    grid-column: 1 / -1;
+    position: relative;
+    z-index: 3;
+    font-size: clamp(3.5rem, 8.4vw, 10rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    text-wrap: initial;
+    font-variation-settings: 'opsz' 96;
+  }
+  :global(html.js) .hero__title {
+    visibility: hidden;
+  }
+  :global(html.js) .hero__title.is-ready,
+  :global(html.ring-failsafe) .hero__title {
+    visibility: visible;
+  }
+  .hero__title em {
+    font-style: italic;
+  }
+  .hero__title :global(.ch) {
+    font-variation-settings: 'opsz' var(--opsz, 96);
+  }
+  .hero__title :global(.ln-mask) {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .br {
+    display: none;
+  }
+  /* "Show-ring", underlined in claret by a hand-drawn rule */
+  .ul {
+    position: relative;
+    display: inline-block;
+  }
+  .ul::after {
+    content: '';
+    position: absolute;
+    left: -0.04em;
+    right: -0.06em;
+    bottom: -0.08em;
+    height: 0.16em;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'><path d='M3 15 C 70 7, 140 19, 210 11 S 330 5, 397 13' fill='none' stroke='%239E2A2F' stroke-width='5' stroke-linecap='round'/><path d='M40 19 C 130 14, 250 18, 360 12' fill='none' stroke='%239E2A2F' stroke-width='2.2' stroke-linecap='round' opacity='.7'/></svg>")
+      center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.9s var(--ease-out);
+  }
+  :global(html:not(.js)) .ul::after,
+  .hero__title.is-drawn .ul::after {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* ---------- the stacked photo ---------- */
+  .hero__media {
+    grid-column: 3 / -1;
+    position: relative;
+    z-index: 1;
+    margin-top: calc(var(--s-3) * -1);
+  }
+  .hero__stack {
+    position: relative;
+  }
+  .hero__band {
+    position: absolute;
+    left: -14px;
+    top: 18px;
+    z-index: 2;
+  }
+  .hero__table {
+    display: block;
+    height: 1px;
+    background: var(--coat);
+    opacity: 0.55;
+    margin-left: -16%;
+    margin-right: calc(var(--margin) * -1);
+    transform-origin: left;
+  }
+
+  /* ---------- copy ---------- */
+  .hero__copy {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .hero__sub {
+    max-width: 34ch;
+    color: var(--coat-70);
+    font-size: 17px;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--s-3) var(--s-5);
+  }
+  .hero__book {
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+  }
+  .hero__phone {
+    display: grid;
+    gap: 0.35rem;
+    text-decoration: none;
+  }
+  .hero__phone .label {
+    color: var(--coat-50);
+  }
+  .hero__num {
+    font-family: var(--f-display);
+    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- seal ---------- */
+  /* below 1024px the seal sits in the photo's grid cell, pinned to its lower-left corner */
+  .hero__kicker {
+    grid-row: 1;
+  }
+  .hero__title {
+    grid-row: 2;
+  }
+  .hero__media {
+    grid-row: 3;
+  }
+  .hero__copy {
+    grid-row: 4;
+  }
+  .seal {
+    position: relative;
+    z-index: 4;
+    grid-row: 3;
+    grid-column: 1 / span 6;
+    align-self: end;
+    justify-self: start;
+    margin-bottom: -28px;
+    width: 116px;
+    aspect-ratio: 1;
+    display: block;
+    color: var(--coat);
+    text-decoration: none;
+  }
+  .seal__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: visible;
+    animation: seal 30s linear infinite;
+  }
+  .seal:hover .seal__ring,
+  .seal:focus-visible .seal__ring {
+    animation-play-state: paused;
+  }
+  .seal text {
+    fill: currentColor;
+    font: 700 13px var(--f-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .seal__rz {
+    position: absolute;
+    inset: 24%;
+  }
+  @keyframes seal {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .hero__vert {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .hero__media {
+      grid-column: 5 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      padding-top: calc(var(--nav-h) + var(--s-4));
+      padding-bottom: var(--s-5);
+    }
+    .hero__grid {
+      grid-template-rows: auto auto 1fr;
+      row-gap: 0;
+    }
+    .br {
+      display: inline;
+    }
+    .hero__kicker {
+      grid-column: 1 / 6;
+      grid-row: 1;
+      margin-bottom: var(--s-4);
+    }
+    .hero__title {
+      grid-column: 1 / 11;
+      grid-row: 2;
+      margin-top: var(--s-2);
+      /* where the headline crosses the photo it inverts, so it reads on a white salon wall or a black coat */
+      mix-blend-mode: difference;
+    }
+    .hero__media {
+      grid-column: 8 / 12;
+      grid-row: 1 / span 3;
+      margin-top: 0;
+      align-self: start;
+    }
+    .hero__copy {
+      grid-column: 1 / 6;
+      grid-row: 3;
+      align-self: end;
+      margin-top: var(--s-5);
+    }
+    .hero__band {
+      left: -34px;
+      top: 26px;
+    }
+    .seal {
+      position: absolute;
+      grid-row: auto;
+      grid-column: auto;
+      margin: 0;
+      left: auto;
+      right: calc(var(--margin) + 33.333% - 62px);
+      bottom: var(--s-5);
+      width: 148px;
+    }
+    .hero__vert {
+      display: block;
+      position: absolute;
+      right: calc(var(--margin) - 6px);
+      top: 50%;
+      writing-mode: vertical-rl;
+      transform: translateY(-50%);
+      color: var(--coat-50);
+      letter-spacing: 0.3em;
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .hero__media {
+      grid-column: 8 / 12;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, SplitText, onPage, prefersReduced, isFinePointer, isDesktop, SETTLE } from '../scripts/motion';
+
+  onPage(() => {
+    const title = document.querySelector<HTMLElement>('[data-hero-title]');
+    const media = document.querySelector<HTMLElement>('[data-hero-media]');
+    if (!title || !media) return;
+    const stack = media.querySelector<HTMLElement>('[data-stack]')!;
+    const band = media.querySelector<HTMLElement>('[data-band]')!;
+    const table = media.querySelector<HTMLElement>('[data-table]')!;
+    const html = document.documentElement;
+
+    let split: SplitText | null = null;
+    let started = false;
+    const kill: Array<() => void> = [];
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      title.classList.add('is-ready');
+
+      if (prefersReduced()) {
+        gsap.from([title, media], { opacity: 0, duration: 0.6, ease: 'none' });
+        title.classList.add('is-drawn');
+        return;
+      }
+
+      split = SplitText.create(title, {
+        type: 'lines,words,chars',
+        mask: 'lines',
+        linesClass: 'ln',
+        charsClass: 'ch',
+        autoSplit: true,
+        onSplit(self) {
+          const delay = (i: number, el: Element) => i * 0.014 + (el.closest('em') ? 0.2 : 0);
+          return gsap
+            .timeline()
+            .from(self.chars, { yPercent: 110, duration: 1.15, ease: 'expo.out', stagger: delay }, 0)
+            .fromTo(
+              self.chars,
+              { '--opsz': 11 },
+              { '--opsz': 96, duration: 1.3, ease: 'power2.out', stagger: delay },
+              0,
+            );
+        },
+      });
+      gsap.delayedCall(0.9, () => title.classList.add('is-drawn'));
+
+      // the photo drops onto the table and settles; the table edge draws beneath it
+      gsap.fromTo(stack, { y: -40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.05, ease: SETTLE, delay: 0.25 });
+      gsap.fromTo(table, { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.out', delay: 0.5 });
+
+      // cursor parallax, depth-layered: photo ±8px, armband further
+      if (isFinePointer() && isDesktop()) {
+        const sx = gsap.quickTo(stack, 'x', { duration: 0.9, ease: 'power3' });
+        const sy = gsap.quickTo(stack, 'y', { duration: 0.9, ease: 'power3' });
+        const bx = gsap.quickTo(band, 'x', { duration: 1.1, ease: 'power3' });
+        const by = gsap.quickTo(band, 'y', { duration: 1.1, ease: 'power3' });
+        const move = (e: PointerEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          sx(nx * 16);
+          sy(ny * 16);
+          bx(nx * 12);
+          by(ny * 12);
+        };
+        const hero = title.closest('section')!;
+        hero.addEventListener('pointermove', move);
+        kill.push(() => hero.removeEventListener('pointermove', move));
+      }
+    };
+
+    if (html.classList.contains('ring-on')) {
+      document.addEventListener('ring:open', start, { once: true });
+      kill.push(() => document.removeEventListener('ring:open', start));
+    } else {
+      start();
+    }
+
+    return () => {
+      kill.forEach((k) => k());
+      split?.revert();
+    };
+  });
+</script>

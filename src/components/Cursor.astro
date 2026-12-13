@@ -1,0 +1,126 @@
+---
+import Rosette from './Rosette.astro';
+---
+
+<div class="cur" data-cursor-root aria-hidden="true">
+  <span class="cur__ring">
+    <span class="cur__circle"></span>
+    <span class="cur__rz">
+      <Rosette size="74px" spin />
+      <span class="cur__label"></span>
+    </span>
+  </span>
+  <span class="cur__dot"></span>
+</div>
+
+<style>
+  .cur {
+    display: none;
+  }
+  :global(html.has-cursor) .cur {
+    display: block;
+  }
+  :global(html.has-cursor),
+  :global(html.has-cursor *) {
+    cursor: none !important;
+  }
+  :global(html.has-cursor input),
+  :global(html.has-cursor textarea),
+  :global(html.has-cursor [data-native-cursor]),
+  :global(html.has-cursor [data-native-cursor] *) {
+    cursor: text !important;
+  }
+  :global(html.has-cursor select) {
+    cursor: pointer !important;
+  }
+
+  .cur__dot,
+  .cur__ring {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 300;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cur.is-on .cur__dot,
+  .cur.is-on .cur__ring {
+    opacity: 1;
+  }
+  .cur.is-field .cur__dot,
+  .cur.is-field .cur__ring {
+    opacity: 0;
+  }
+
+  .cur__dot::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    left: -7px;
+    top: -7px;
+    border-radius: 50%;
+    background: var(--claret);
+    box-shadow: 0 0 0 1px rgb(248 243 233 / 0.35);
+    transition: transform 0.35s var(--ease-out);
+  }
+  .cur.is-down .cur__dot::before {
+    transform: scale(0.6);
+  }
+  .cur.is-rosette .cur__dot::before {
+    transform: scale(0);
+  }
+
+  .cur__circle {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    left: -22px;
+    top: -22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--coat);
+    transition:
+      transform 0.4s var(--ease-out),
+      opacity 0.3s,
+      border-color 0.3s;
+  }
+  .cur.is-light .cur__circle {
+    border-color: var(--ink);
+  }
+  .cur.is-rosette .cur__circle {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+
+  .cur__rz {
+    position: absolute;
+    left: -37px;
+    top: -37px;
+    width: 74px;
+    transform: scale(0.2) rotate(-40deg);
+    opacity: 0;
+    transition:
+      transform 0.45s var(--ease-out),
+      opacity 0.25s;
+  }
+  .cur.is-rosette .cur__rz {
+    transform: none;
+    opacity: 1;
+  }
+  .cur__label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 74px;
+    height: 74px;
+    display: grid;
+    place-items: center;
+    font: 700 9.5px/1 var(--f-body);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+</style>

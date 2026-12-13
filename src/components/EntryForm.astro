@@ -1,0 +1,522 @@
+---
+import { site } from '../data/site';
+import { services } from '../data/services';
+import Rosette from './Rosette.astro';
+import Armband from './Armband.astro';
+import Tbc from './Tbc.astro';
+
+const days = ['Any weekday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+---
+
+<section class="entry on-dark grain" id="entry" data-surface="dark" aria-labelledby="entry-title">
+  <div class="entry__grid wrap">
+    <div class="entry__side">
+      <p class="label entry__eyebrow">Entries open · Mon–Fri</p>
+      <h2 id="entry-title" class="entry__title">Enter <br />your <em>dog.</em></h2>
+      <p class="entry__lede">
+        Fill in the entry form and Elisa will ring you back to find a time. Nothing is booked until you’ve spoken.
+      </p>
+      <p class="entry__talk">
+        <span class="label">Prefer to talk?</span>
+        <a class="entry__phone nums" href={site.phone.href} data-cursor="Call">{site.phone.display}</a>
+      </p>
+    </div>
+
+    <div class="entry__paper-wrap">
+      <form class="form paper" novalidate data-entry aria-describedby="entry-note">
+        <div class="form__stub" aria-hidden="true">
+          <span class="label">Exhibitor’s stub · keep for your records</span>
+        </div>
+
+        <div class="form__body">
+          <header class="form__head">
+            <p class="form__h">Entry form</p>
+            <Armband no="25" size="xs" tilt={3} />
+          </header>
+          <p class="form__sub label" id="entry-note">The Spoilt Dog · Styled by Elisa · Campbelltown &amp; Elizabeth Vale</p>
+
+          <div class="form__grid">
+            <div class="f">
+              <label for="f-name" class="label">Exhibitor (your name)</label>
+              <input id="f-name" name="name" autocomplete="name" required data-msg="Who’s bringing the dog in?" />
+              <p class="f__err" aria-live="polite"></p>
+            </div>
+            <div class="f">
+              <label for="f-phone" class="label">Phone</label>
+              <input
+                id="f-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+                pattern="[0-9 +()\-]{8,}"
+                data-msg="We need a number so Elisa can call you back"
+              />
+              <p class="f__err" aria-live="polite"></p>
+            </div>
+            <div class="f f--wide">
+              <label for="f-email" class="label">Email <span class="f__opt">(optional)</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" data-msg="That email doesn’t look quite right" />
+              <p class="f__err" aria-live="polite"></p>
+            </div>
+            <div class="f">
+              <label for="f-dog" class="label">Dog’s name</label>
+              <input id="f-dog" name="dog" required data-msg="What does your dog answer to?" />
+              <p class="f__err" aria-live="polite"></p>
+            </div>
+            <div class="f">
+              <label for="f-breed" class="label">Breed (or best guess)</label>
+              <input id="f-breed" name="breed" data-msg="" />
+              <p class="f__err" aria-live="polite"></p>
+            </div>
+            <div class="f">
+              <label for="f-size" class="label">Size</label>
+              <select id="f-size" name="size">
+                <option value="">Choose…</option>
+                <option>Small</option>
+                <option>Medium</option>
+                <option>Large</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div class="f">
+              <label for="f-class" class="label">Class</label>
+              <select id="f-class" name="class" required data-msg="Pick a class, or “Not sure”">
+                <option value="">Choose…</option>
+                {services.map((s) => <option value={s.id}>{s.title}</option>)}
+                <option value="not-sure">Not sure</option>
+              </select>
+              <p class="f__err" aria-live="polite"></p>
+            </div>
+            <div class="f f--wide">
+              <label for="f-notes" class="label">Anything Elisa should know?</label>
+              <textarea id="f-notes" name="notes" rows="3" placeholder="Nervous? Matted? First groom? Tell us."></textarea>
+            </div>
+            <div class="f">
+              <label for="f-day" class="label">Preferred day</label>
+              <select id="f-day" name="day">
+                {days.map((d) => <option>{d}</option>)}
+              </select>
+            </div>
+            <div class="f f--submit">
+              <button class="send" type="submit" data-cursor="Enter">
+                <span>Send my entry</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+          <p class="form__fine">
+            Opens your email app unless an online form endpoint is set. <Tbc>booking email and whether vaccinations are required</Tbc>
+          </p>
+        </div>
+
+        <div class="stamp" aria-hidden="true" data-stamp>
+          <span class="stamp__bleed"></span>
+          <Rosette size="132px" />
+          <span class="stamp__txt hand" data-stamp-text>Entry noted.</span>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" data-status></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .entry {
+    position: relative;
+    padding-block: var(--s-7);
+    background:
+      radial-gradient(50% 50% at 70% 50%, rgb(239 229 211 / 0.05), transparent 70%),
+      var(--studio);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1300px;
+  }
+  .entry__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--s-5);
+  }
+  .entry__side {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+  }
+  .entry__eyebrow {
+    color: var(--coat-70);
+  }
+  .entry__title {
+    font-size: clamp(3.6rem, 9vw, 9rem);
+  }
+  .entry__title em {
+    font-style: italic;
+  }
+  .entry__lede {
+    max-width: 32ch;
+    color: var(--coat-70);
+  }
+  .entry__talk {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: var(--s-2);
+  }
+  .entry__talk .label {
+    color: var(--coat-50);
+  }
+  .entry__phone {
+    font-family: var(--f-display);
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* ---------- the entry form, on paper ---------- */
+  .form {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    rotate: 1deg;
+    transition: rotate 0.6s var(--ease-out);
+    box-shadow: 0 30px 40px -30px rgb(0 0 0 / 0.7);
+  }
+  .form:focus-within {
+    rotate: 0deg;
+  }
+  .form__stub {
+    display: none;
+  }
+  .form__body {
+    padding: var(--s-4) var(--s-3) var(--s-3);
+  }
+  .form__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 3px double var(--ink);
+    padding-bottom: 0.6rem;
+  }
+  .form__h {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .form__sub {
+    margin-top: 0.7rem;
+    color: var(--ink-70);
+    font-size: 10.5px;
+  }
+  .form__grid {
+    display: grid;
+    gap: var(--s-3) var(--s-4);
+    margin-top: var(--s-4);
+  }
+  .f {
+    display: grid;
+    gap: 0.15rem;
+    align-content: start;
+  }
+  .f label {
+    color: var(--ink-70);
+  }
+  .f__opt {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+  .f input,
+  .f select,
+  .f textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    background: transparent;
+    padding: 0.45rem 0 0.4rem;
+    font-size: 18px;
+    color: var(--ink);
+    border-radius: 0;
+    outline: none;
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  .f select {
+    appearance: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%231E1A17' stroke-width='1.5'/></svg>") right 0.2rem center / 12px no-repeat;
+    padding-right: 1.4rem;
+  }
+  .f textarea {
+    resize: vertical;
+    line-height: 1.6;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 calc(1.6em - 1px), rgb(30 26 23 / 0.18) calc(1.6em - 1px) 1.6em);
+    background-attachment: local;
+  }
+  .f textarea::placeholder {
+    color: rgb(30 26 23 / 0.5);
+    font-family: var(--f-hand);
+    font-size: 1.25rem;
+  }
+  /* focus turns the rule claret and thickens it */
+  .f input:focus,
+  .f select:focus,
+  .f textarea:focus {
+    border-bottom-color: var(--claret);
+    box-shadow: 0 1.5px 0 var(--claret);
+  }
+  .f input:focus-visible,
+  .f select:focus-visible,
+  .f textarea:focus-visible {
+    outline: none;
+  }
+  .f.is-bad input,
+  .f.is-bad select {
+    border-bottom-color: var(--claret);
+  }
+  .f__err {
+    min-height: 1.4em;
+    font-family: var(--f-hand);
+    font-size: 1.5rem;
+    color: var(--claret);
+    line-height: 1.15;
+  }
+  .f--submit {
+    align-content: end;
+  }
+  .send {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+    padding: 1rem 1.3rem;
+    background: var(--claret);
+    color: var(--bone);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    transition: background-color 0.35s;
+  }
+  .send:hover {
+    background: var(--claret-deep);
+  }
+  .send:focus-visible {
+    outline-color: var(--ink);
+    box-shadow: none;
+  }
+  .form__fine {
+    margin-top: var(--s-3);
+    font-size: 13.5px;
+    color: var(--ink-70);
+  }
+
+  /* ---------- the rosette stamp ---------- */
+  .stamp {
+    position: absolute;
+    right: 8%;
+    top: 16%;
+    z-index: 3;
+    display: grid;
+    justify-items: center;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .stamp__bleed {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border-radius: 50%;
+    background: var(--claret);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  .stamp :global(.rosette) {
+    position: relative;
+    filter: drop-shadow(0 6px 8px rgb(30 26 23 / 0.25));
+  }
+  .stamp__txt {
+    position: relative;
+    margin-top: -0.4rem;
+    font-size: 2rem;
+    color: var(--claret);
+    rotate: -6deg;
+    white-space: nowrap;
+    background: var(--bone);
+    padding: 0 0.4em;
+  }
+
+  @media (min-width: 640px) {
+    .form__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .f--wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .entry__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .entry__side {
+      grid-column: 1 / 5;
+      position: sticky;
+      top: calc(var(--nav-h) + var(--s-4));
+    }
+    .entry__paper-wrap {
+      grid-column: 5 / 13;
+      padding-left: var(--s-4);
+    }
+    .form {
+      grid-template-columns: 76px 1fr;
+    }
+    /* perforated stub */
+    .form__stub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 2px dashed rgb(30 26 23 / 0.35);
+      position: relative;
+    }
+    .form__stub::after {
+      content: '';
+      position: absolute;
+      right: -7px;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      background: radial-gradient(circle 4px at 50% 50%, var(--studio) 92%, transparent) 0 0 / 12px 22px repeat-y;
+    }
+    .form__stub .label {
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      color: var(--ink-70);
+      font-size: 10.5px;
+    }
+    .form__body {
+      padding: var(--s-5) var(--s-5) var(--s-4) var(--s-4);
+    }
+  }
+</style>
+
+<script>
+  import { gsap, onPage, prefersReduced } from '../scripts/motion';
+
+  const EMAIL = 'thespoiltdog1@gmail.com';
+
+  onPage(() => {
+    const form = document.querySelector<HTMLFormElement>('[data-entry]');
+    if (!form) return;
+    const stamp = form.querySelector<HTMLElement>('[data-stamp]')!;
+    const stampText = form.querySelector<HTMLElement>('[data-stamp-text]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const rz = stamp.querySelector<SVGElement>('.rosette')!;
+    const bleed = stamp.querySelector<HTMLElement>('.stamp__bleed')!;
+
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')];
+
+    const check = (el: HTMLInputElement | HTMLSelectElement) => {
+      const wrap = el.closest('.f')!;
+      const err = wrap.querySelector('.f__err');
+      let msg = '';
+      const v = el.value.trim();
+      if (el.required && !v) msg = el.dataset.msg || 'This one’s needed';
+      else if (v && el instanceof HTMLInputElement && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))
+        msg = el.dataset.msg || '';
+      else if (v && el.name === 'phone' && v.replace(/\D/g, '').length < 8) msg = el.dataset.msg || '';
+      wrap.classList.toggle('is-bad', !!msg);
+      el.setAttribute('aria-invalid', String(!!msg));
+      if (err) err.textContent = msg;
+      return !msg;
+    };
+
+    const onBlur = (e: Event) => {
+      const el = e.target as HTMLInputElement;
+      if (el.value || el.closest('.f')?.classList.contains('is-bad')) check(el);
+    };
+    fields.forEach((f) => {
+      f.addEventListener('blur', onBlur);
+      f.addEventListener('change', onBlur);
+    });
+
+    const slam = (copy: string) => {
+      stampText.textContent = copy;
+      status.textContent = copy;
+      if (prefersReduced()) {
+        gsap.set(stamp, { visibility: 'visible', opacity: 1 });
+        return;
+      }
+      gsap
+        .timeline()
+        .set(stamp, { visibility: 'visible', opacity: 1 })
+        .fromTo(rz, { scale: 1.3, rotation: 6, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.42, ease: 'power4.in' })
+        .fromTo(bleed, { scale: 0.7, opacity: 0.32 }, { scale: 1.12, opacity: 0, duration: 0.9, ease: 'expo.out' }, '>-0.02')
+        .fromTo(stampText, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, '<0.05');
+    };
+
+    const onSubmit = async (e: SubmitEvent) => {
+      e.preventDefault();
+      const ok = fields.map(check).every(Boolean);
+      if (!ok) {
+        const first = form.querySelector<HTMLElement>('.is-bad input, .is-bad select');
+        first?.focus();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const cls = form.querySelector<HTMLSelectElement>('#f-class')!;
+      data.class = cls.options[cls.selectedIndex]?.text ?? data.class;
+
+      const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(data),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+          slam('Entry noted.');
+          return;
+        } catch {
+          /* fall through to email */
+        }
+      }
+
+      const lines = [
+        `Exhibitor: ${data.name}`,
+        `Phone: ${data.phone}`,
+        data.email && `Email: ${data.email}`,
+        `Dog: ${data.dog}`,
+        data.breed && `Breed: ${data.breed}`,
+        data.size && `Size: ${data.size}`,
+        `Class: ${data.class}`,
+        `Preferred day: ${data.day}`,
+        data.notes && `\nNotes: ${data.notes}`,
+      ].filter(Boolean);
+      const subject = `Entry: ${data.dog} (${data.class})`;
+      const href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      slam('Opening your email app…');
+      window.setTimeout(() => {
+        window.location.href = href;
+      }, 450);
+    };
+    form.addEventListener('submit', onSubmit);
+
+    return () => {
+      form.removeEventListener('submit', onSubmit);
+      fields.forEach((f) => {
+        f.removeEventListener('blur', onBlur);
+        f.removeEventListener('change', onBlur);
+      });
+    };
+  });
+</script>

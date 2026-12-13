@@ -1,0 +1,148 @@
+---
+// "Entering the ring": No. 00 rolls to No. 24 (24+ years), the armband lifts away and a
+// pool of light opens from a point to full-bleed. Once per session, skippable, ≤ 1.6s.
+const ones = [...'0123456789', ...'01234'];
+---
+
+<div class="ring" data-ring aria-hidden="true">
+  <div class="ring__band paper">
+    <span class="ring__no">No.</span>
+    <span class="ring__digits">
+      <span class="odo"><span class="odo__col" data-tens>{['0', '1', '2'].map((d) => <span>{d}</span>)}</span></span>
+      <span class="odo"><span class="odo__col" data-ones>{ones.map((d) => <span>{d}</span>)}</span></span>
+    </span>
+  </div>
+  <button type="button" class="ring__skip label" tabindex="-1">Skip</button>
+</div>
+
+<style>
+  @property --r {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: -20%;
+  }
+  .ring {
+    display: none;
+  }
+  :global(html.ring-on) .ring {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: grid;
+    place-items: center;
+    background: var(--studio);
+    /* studio → transparent: the light comes up from a point, not a glow */
+    -webkit-mask-image: radial-gradient(circle at 62% 46%, transparent var(--r), #000 calc(var(--r) + 22%));
+    mask-image: radial-gradient(circle at 62% 46%, transparent var(--r), #000 calc(var(--r) + 22%));
+  }
+  :global(html.ring-on) {
+    overflow: hidden;
+  }
+  .ring__band {
+    display: flex;
+    align-items: baseline;
+    gap: 0.18em;
+    padding: 0.18em 0.42em 0.12em;
+    font-size: clamp(88px, 22vw, 210px);
+    line-height: 1;
+    color: var(--ink);
+    rotate: -2deg;
+    -webkit-mask:
+      radial-gradient(circle 0.09em at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 0.09em at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 0.09em at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 0.09em at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+  }
+  .ring__no {
+    font: 700 0.15em/1 var(--f-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    translate: 0 -0.6em;
+  }
+  .ring__digits {
+    display: flex;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.03em;
+  }
+  .odo {
+    display: block;
+    height: 1em;
+    overflow: hidden;
+  }
+  .odo__col {
+    display: block;
+  }
+  .odo__col > span {
+    display: block;
+    height: 1em;
+    line-height: 1;
+  }
+  .ring__skip {
+    position: absolute;
+    right: var(--margin);
+    bottom: calc(var(--margin) + env(safe-area-inset-bottom));
+    color: var(--coat-50);
+  }
+</style>
+
+<script>
+  import { gsap, onPage } from '../scripts/motion';
+
+  onPage(() => {
+    const html = document.documentElement;
+    const el = document.querySelector<HTMLElement>('[data-ring]');
+    if (!el || !html.classList.contains('ring-on')) return;
+
+    const band = el.querySelector<HTMLElement>('.ring__band')!;
+    const tens = el.querySelector<HTMLElement>('[data-tens]')!;
+    const ones = el.querySelector<HTMLElement>('[data-ones]')!;
+
+    let opened = false;
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      document.dispatchEvent(new CustomEvent('ring:open'));
+    };
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      open();
+      html.classList.remove('ring-on');
+      try {
+        sessionStorage.setItem('tsd:ring', '1');
+      } catch {
+        /* private mode */
+      }
+      off();
+    };
+
+    const tl = gsap.timeline({ onComplete: finish });
+    tl.to(tens, { yPercent: (-2 / 3) * 100, duration: 1.1, ease: 'power3.inOut' }, 0)
+      .to(ones, { yPercent: (-14 / 15) * 100, duration: 1.1, ease: 'power3.inOut' }, 0)
+      .to(band, { y: () => -window.innerHeight * 0.75, rotate: -7, duration: 0.5, ease: 'expo.in' }, 1.08)
+      .call(open, [], 1.12)
+      .to(el, { '--r': '150%', duration: 0.48, ease: 'power2.in' }, 1.12);
+
+    const skip = () => {
+      tl.kill();
+      finish();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip();
+    };
+    el.addEventListener('click', skip);
+    window.addEventListener('keydown', onKey);
+    function off() {
+      el!.removeEventListener('click', skip);
+      window.removeEventListener('keydown', onKey);
+    }
+    return () => {
+      tl.kill();
+      off();
+    };
+  });
+</script>

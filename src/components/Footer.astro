@@ -1,0 +1,173 @@
+---
+import { site } from '../data/site';
+import Rosette from './Rosette.astro';
+import Tbc from './Tbc.astro';
+
+interface Props {
+  home?: boolean;
+}
+const { home = true } = Astro.props;
+const p = home ? '' : '/';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot on-dark grain" data-surface="dark" data-foot>
+  <div class="foot__top wrap">
+    <p class="foot__thanks">
+      Thank you <br />for <em>entering.</em>
+    </p>
+    <span class="foot__rz" data-foot-rz aria-hidden="true"><Rosette size="100%" /></span>
+    <p class="foot__sig hand">— Elisa x</p>
+  </div>
+
+  <div class="foot__cols wrap">
+    <nav aria-label="Footer">
+      <p class="label foot__h">Programme</p>
+      <ul>
+        <li><a class="u-link" href={`${p}#classes`}>Services</a></li>
+        <li><a class="u-link" href={`${p}#elisa`}>Elisa</a></li>
+        <li><a class="u-link" href={`${p}#comments`}>Reviews</a></li>
+        <li><a class="u-link" href={`${p}#visit`}>Visit</a></li>
+        <li><a class="u-link" href={`${p}#entry`}>Book</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="label foot__h">Ring</p>
+      <a class="foot__phone nums" href={site.phone.href}>{site.phone.display}</a>
+    </div>
+    <div>
+      <p class="label foot__h">Write</p>
+      <a class="u-link" href={`mailto:${site.email.address}`}>{site.email.address}</a>
+      {site.email.confirm && <p class="foot__tbc"><Tbc>{site.email.confirm}</Tbc></p>}
+    </div>
+    <div>
+      <p class="label foot__h">Follow</p>
+      <a class="u-link" href={site.social.facebook} target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+
+  <div class="foot__base wrap">
+    <p class="label">© {year} The Spoilt Dog</p>
+    <p class="label">Campbelltown · Elizabeth Vale · Adelaide</p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    position: relative;
+    padding-top: var(--s-7);
+    border-top: 1px solid var(--hair);
+    overflow: clip;
+  }
+  .foot__top {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    margin-bottom: var(--s-6);
+  }
+  .foot__thanks {
+    font-family: var(--f-display);
+    font-size: clamp(3.6rem, 12vw, 13rem);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+  }
+  .foot__thanks em {
+    font-style: italic;
+  }
+  .foot__rz {
+    position: absolute;
+    right: var(--margin);
+    top: -1.5rem;
+    width: clamp(84px, 13vw, 190px);
+  }
+  .foot__sig {
+    justify-self: end;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+    rotate: -5deg;
+    margin-top: var(--s-2);
+    margin-right: 6vw;
+  }
+
+  .foot__cols {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4) var(--gutter);
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--hair);
+  }
+  .foot__h {
+    color: var(--coat-50);
+    margin-bottom: 0.7rem;
+  }
+  .foot__cols ul {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .foot__cols a {
+    text-decoration: none;
+  }
+  .foot__phone {
+    font-family: var(--f-display);
+    font-size: 1.8rem;
+    line-height: 1.1;
+  }
+  .foot__tbc {
+    margin-top: 0.5rem;
+    color: var(--coat-70);
+  }
+  .foot__base {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    padding-block: var(--s-3) var(--s-4);
+    border-top: 1px solid var(--hair);
+    color: var(--coat-50);
+  }
+  .foot__cols > div:nth-child(3) {
+    grid-column: 1 / -1;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 900px) {
+    .foot__cols {
+      grid-template-columns: 2fr 1.4fr 2fr 1fr;
+    }
+    .foot__cols > div:nth-child(3) {
+      grid-column: auto;
+    }
+    .foot__rz {
+      top: 0.5rem;
+      right: calc(var(--margin) + 4vw);
+    }
+  }
+</style>
+
+<script>
+  import { gsap, onPage, prefersReduced, loadScrollTrigger, whenNear } from '../scripts/motion';
+
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-foot]');
+    const rz = root?.querySelector<HTMLElement>('[data-foot-rz]');
+    if (!root || !rz || prefersReduced()) return;
+    let ctx: gsap.Context | null = null;
+    const stop = whenNear(root, async () => {
+      await loadScrollTrigger();
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          rz,
+          { rotation: -120 },
+          { rotation: 200, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom bottom', scrub: 0.5 } },
+        );
+      }, root);
+    });
+    return () => {
+      stop();
+      ctx?.revert();
+    };
+  });
+</script>

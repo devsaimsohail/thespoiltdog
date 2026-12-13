@@ -1,0 +1,287 @@
+---
+import Photo from './Photo.astro';
+import Armband from './Armband.astro';
+import Tbc from './Tbc.astro';
+
+// Breed or a plain description only, never dog names. Photos are from the business's own Facebook page.
+// [CONFIRM each caption against the real photo]
+const shots = [
+  { slot: 'stack-1', no: '11', alt: 'A Westie sitting on the grooming table after a groom', label: 'westie', note: 'Westie, fresh off the table', tilt: -3 },
+  { slot: 'stack-2', no: '12', alt: 'A small apricot curly-coated dog with a purple bow, freshly groomed', label: 'apricot curls', note: 'apricot curls, bow in', tilt: 2 },
+  { slot: 'stack-3', no: '13', alt: 'A cream and white fluffy dog with a blue bow, freshly groomed', label: 'teddy-bear face', note: 'teddy-bear face, fresh cut', tilt: -1.5 },
+  { slot: 'stack-4', no: '14', alt: 'A tricolour King Charles Cavalier standing on the grooming table', label: 'cavalier', note: 'Cavalier, ears done properly', tilt: 3 },
+  { slot: 'stack-5', no: '15', alt: 'A young German shepherd on the grooming table, head tilted', label: 'german shepherd', note: 'German shepherd, head tilt included', tilt: -2.5 },
+];
+---
+
+<section class="stack on-dark" aria-labelledby="stack-title" data-surface="dark" data-gallery>
+  <div class="stack__moss" aria-hidden="true" data-moss></div>
+  <div class="stack__pin" data-pin>
+    <div class="stack__rail" data-rail>
+    <header class="stack__head wrap">
+      <p class="label stack__eyebrow">Benched · Five from the table</p>
+      <h2 id="stack-title" class="stack__title">Off the<br /><em>table.</em></h2>
+      <p class="stack__hint hand" aria-hidden="true"><span class="hint-touch">swipe across →</span><span class="hint-wide">keep scrolling →</span></p>
+      <Tbc>real photos and captions</Tbc>
+    </header>
+
+    <ol class="stack__track" data-track tabindex="0" aria-label="Gallery of groomed dogs, scrolls sideways">
+      {
+        shots.map((s) => (
+          <li class="shot" data-shot style={`--tilt:${s.tilt}deg`}>
+            <div class="shot__drop" data-drop data-cursor="Drag">
+              <Photo
+                name={s.slot}
+                alt={s.alt}
+                label={s.label}
+                ratio="4/5"
+                sizes="(min-width: 1024px) 28vw, 74vw"
+                widths={[360, 560, 800]}
+                no={s.no}
+              />
+              <span class="shot__band">
+                <Armband no={s.no} size="xs" tilt={s.tilt * -1.4} />
+              </span>
+            </div>
+            <span class="shot__edge" aria-hidden="true" />
+            <p class="shot__note hand">{s.note}</p>
+          </li>
+        ))
+      }
+    </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack {
+    position: relative;
+    overflow: clip;
+    padding-block: var(--s-6);
+    background: var(--studio);
+  }
+  .stack::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--grain);
+    opacity: 0.03;
+    pointer-events: none;
+  }
+  .stack__moss {
+    position: absolute;
+    inset: 0;
+    background: var(--moss);
+    opacity: 0;
+  }
+  .stack__pin {
+    position: relative;
+    z-index: 1;
+  }
+  .stack__head {
+    display: grid;
+    gap: var(--s-2);
+    justify-items: start;
+    margin-bottom: var(--s-4);
+  }
+  .stack__eyebrow {
+    color: var(--coat-70);
+  }
+  .stack__title {
+    font-size: clamp(3.4rem, 8vw, 8.5rem);
+  }
+  .stack__title em {
+    font-style: italic;
+  }
+  .hint-wide {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .hint-wide {
+      display: inline;
+    }
+    .hint-touch {
+      display: none;
+    }
+  }
+  .stack__hint {
+    font-size: 1.4rem;
+    color: var(--coat-70);
+    rotate: -2deg;
+  }
+
+  /* mobile: swipeable snap carousel */
+  .stack__track {
+    display: flex;
+    gap: var(--s-4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    padding: var(--s-3) var(--margin) var(--s-4);
+    scrollbar-width: none;
+  }
+  .stack__track::-webkit-scrollbar {
+    display: none;
+  }
+  .shot {
+    flex: 0 0 74vw;
+    max-width: 380px;
+    scroll-snap-align: start;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .shot__drop {
+    position: relative;
+    rotate: var(--tilt);
+  }
+  .shot__band {
+    position: absolute;
+    top: -12px;
+    left: 14px;
+    z-index: 2;
+  }
+  .shot__edge {
+    display: block;
+    height: 1px;
+    background: var(--coat);
+    opacity: 0.35;
+    margin-inline: -12px;
+    transform-origin: left;
+  }
+  .shot__note {
+    font-size: 1.5rem;
+    color: var(--coat);
+    rotate: calc(var(--tilt) * -0.6);
+    padding-left: 0.3em;
+  }
+
+  @media (min-width: 1024px) {
+    .stack {
+      padding-block: 0;
+    }
+    .stack__pin {
+      height: 100svh;
+      display: flex;
+      align-items: center;
+    }
+    /* header and photos ride one rail, so the title leaves with the scroll */
+    .stack__rail {
+      display: flex;
+      align-items: center;
+      width: max-content;
+    }
+    .stack__head {
+      flex: 0 0 auto;
+      width: max(36vw, 480px);
+      margin: 0;
+      align-self: flex-start;
+      padding-top: calc(var(--nav-h) + var(--s-4));
+    }
+    .stack__track {
+      overflow: visible;
+      scroll-snap-type: none;
+      padding: 0;
+      gap: 5vw;
+      align-items: center;
+    }
+    .shot {
+      flex: 0 0 auto;
+      width: clamp(300px, 26vw, 420px);
+      max-width: none;
+    }
+    .shot:nth-child(even) {
+      margin-top: 9vh;
+    }
+    .shot:nth-child(3) {
+      margin-top: -6vh;
+    }
+    .shot:last-child {
+      margin-right: 12vw;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, onPage, prefersReduced, loadScrollTrigger, whenNear, isWide, SETTLE } from '../scripts/motion';
+
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-gallery]');
+    if (!root) return;
+    const pin = root.querySelector<HTMLElement>('[data-pin]')!;
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const rail = root.querySelector<HTMLElement>('[data-rail]')!;
+    const moss = root.querySelector<HTMLElement>('[data-moss]')!;
+    const shots = [...root.querySelectorAll<HTMLElement>('[data-shot]')];
+    if (prefersReduced()) return;
+
+    let mm: gsap.MatchMedia | null = null;
+    const stop = whenNear(
+      root,
+      async () => {
+        const ScrollTrigger = await loadScrollTrigger();
+        mm = gsap.matchMedia();
+
+        // desktop: pinned horizontal scroll through the stack
+        mm.add('(min-width: 1024px)', () => {
+          const distance = () => rail.scrollWidth - window.innerWidth;
+          const tween = gsap.to(rail, {
+            x: () => -distance(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top top',
+              end: () => `+=${distance()}`,
+              pin,
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+              anticipatePin: 1,
+            },
+          });
+          // studio → moss → studio across the run
+          gsap
+            .timeline({
+              scrollTrigger: { trigger: root, start: 'top top', end: () => `+=${distance()}`, scrub: true },
+            })
+            .to(moss, { opacity: 1, ease: 'none', duration: 1 })
+            .to(moss, { opacity: 0, ease: 'none', duration: 1 });
+
+          // each dog drops onto the table with the hero's weighted settle
+          shots.forEach((s) => {
+            const drop = s.querySelector('[data-drop]')!;
+            const edge = s.querySelector('.shot__edge')!;
+            gsap
+              .timeline({
+                scrollTrigger: { trigger: s, containerAnimation: tween, start: 'left 92%', toggleActions: 'play none none none' },
+              })
+              .fromTo(drop, { y: -40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: SETTLE })
+              .fromTo(edge, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'expo.out' }, 0.15);
+          });
+        });
+
+        // mobile: the same settle as each card snaps into view
+        mm.add('(max-width: 1023px)', () => {
+          const io = new IntersectionObserver(
+            (entries) =>
+              entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                io.unobserve(e.target);
+                gsap.fromTo(e.target.querySelector('[data-drop]'), { y: -28 }, { y: 0, duration: 0.9, ease: SETTLE });
+              }),
+            { root: track, threshold: 0.4 },
+          );
+          shots.slice(1).forEach((s) => io.observe(s));
+          return () => io.disconnect();
+        });
+
+        if (isWide()) ScrollTrigger.refresh();
+      },
+      '600px',
+    );
+
+    return () => {
+      stop();
+      mm?.revert();
+    };
+  });
+</script>

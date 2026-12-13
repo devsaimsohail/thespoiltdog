@@ -1,0 +1,75 @@
+---
+// A ring-number armband: cream card, "No." and a bold numeral, elastic-band notches.
+interface Props {
+  no: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  tilt?: number;
+  class?: string;
+  /** small caption under the number, e.g. "Class" */
+  caption?: string;
+}
+const { no, size = 'md', tilt = 0, class: cls = '', caption } = Astro.props;
+---
+
+<span class:list={['armband', `armband--${size}`, 'paper', cls]} style={`--tilt:${tilt}deg`} aria-hidden="true">
+  <span class="armband__no">No.</span>
+  <span class="armband__num">{no}</span>
+  {caption && <span class="armband__cap">{caption}</span>}
+</span>
+
+<style>
+  .armband {
+    --pad: 0.5em 0.95em 0.45em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28em;
+    padding: var(--pad);
+    rotate: var(--tilt);
+    color: var(--ink);
+    line-height: 1;
+    position: relative;
+    /* elastic-band notches, left and right */
+    -webkit-mask:
+      radial-gradient(circle 0.32em at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 0.32em at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 0.32em at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 0.32em at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+    box-shadow: inset 0 0 0 1px rgb(30 26 23 / 0.08);
+  }
+  .armband__no {
+    font-family: var(--f-body);
+    font-size: 0.42em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    translate: 0 -0.15em;
+  }
+  .armband__num {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
+  .armband__cap {
+    font-family: var(--f-body);
+    font-size: 0.36em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-left: 0.3em;
+  }
+  .armband--xs {
+    font-size: 15px;
+  }
+  .armband--sm {
+    font-size: 22px;
+  }
+  .armband--md {
+    font-size: 34px;
+  }
+  .armband--lg {
+    font-size: clamp(48px, 9vw, 92px);
+  }
+</style>

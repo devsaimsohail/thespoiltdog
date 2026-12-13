@@ -1,0 +1,356 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  home?: boolean;
+}
+const { home = true } = Astro.props;
+const p = home ? '' : '/';
+const links = [
+  { href: `${p}#classes`, label: 'Services' },
+  { href: `${p}#elisa`, label: 'Elisa' },
+  { href: `${p}#comments`, label: 'Reviews' },
+  { href: `${p}#visit`, label: 'Visit' },
+];
+---
+
+<header class="nav" data-nav>
+  <a class="nav__mark" href={home ? '#top' : '/'} aria-label={`${site.short}, styled by Elisa: home`}>
+    <!-- replace with /public/brand/logo.svg when supplied -->
+    <span class="nav__name">The Spoilt Dog</span>
+    <span class="nav__by">Styled by Elisa</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Main">
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a class="u-link" href={l.href}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="book" href={`${p}#entry`} data-cursor="Book">
+      <span class="book__fill" aria-hidden="true"></span>
+      <span class="book__txt"><span class="book__in" data-text="Book">Book</span></span>
+    </a>
+  </nav>
+
+  <button class="nav__menu label" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <div class="menu__top wrap">
+    <span class="label">The Spoilt Dog · Programme</span>
+    <button class="label menu__close" type="button" data-menu-close>Close</button>
+  </div>
+  <ol class="menu__list wrap">
+    {
+      [...links, { href: `${p}#entry`, label: 'Book' }].map((l, i) => (
+        <li>
+          <a href={l.href} data-menu-link>
+            <span class="menu__no label">No. {String(i + 1).padStart(2, '0')}</span>
+            <span class="menu__txt">{l.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="menu__foot wrap">
+    <a href={site.phone.href} class="display">{site.phone.display}</a>
+  </p>
+</div>
+
+<!-- mobile: always-visible bottom bar -->
+<div class="bar" aria-label="Quick contact">
+  <a class="bar__call" href={site.phone.href}><span class="label">Call</span> <span class="nums">{site.phone.display}</span></a>
+  <a class="bar__book" href={`${p}#entry`}><span class="label">Book</span></a>
+</div>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    height: var(--nav-h);
+    padding-inline: var(--margin);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--coat);
+    transition:
+      background-color 0.45s var(--ease-out),
+      transform 0.5s var(--ease-out);
+  }
+  .nav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--hair);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .nav.is-solid {
+    background: var(--studio);
+  }
+  .nav.is-solid::after {
+    transform: scaleX(1);
+  }
+  .nav.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  .nav__mark {
+    display: grid;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .nav__name {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    letter-spacing: -0.01em;
+  }
+  .nav__by {
+    font: 600 9.5px/1 var(--f-body);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    margin-top: 0.45em;
+    color: var(--coat-70);
+  }
+
+  .nav__links {
+    display: none;
+  }
+  .nav__links ul {
+    display: flex;
+    gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  }
+  .nav__links a.u-link {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .book {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    height: 46px;
+    padding-inline: 1.6rem;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--bone);
+    background: var(--claret);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  /* a deeper claret wipes in on hover, out to the right on leave */
+  .book__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--claret-deep);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .book:hover .book__fill,
+  .book:focus-visible .book__fill {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .book__txt {
+    position: relative;
+    display: block;
+    height: 1.3em;
+    line-height: 1.3;
+    overflow: hidden;
+  }
+  .book__in {
+    display: block;
+    transition: transform 0.42s var(--ease-out);
+  }
+  .book__in::after {
+    content: attr(data-text);
+    display: block;
+  }
+  .book:hover .book__in,
+  .book:focus-visible .book__in {
+    transform: translateY(-50%);
+  }
+
+  .nav__menu {
+    color: var(--coat);
+    padding: 0.8rem 0 0.8rem 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 3rem);
+    }
+    .nav__menu {
+      display: none;
+    }
+  }
+
+  /* ---------- full-screen menu ---------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 160;
+    background: var(--studio);
+    color: var(--coat);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: calc(var(--bar-h) + 24px);
+  }
+  .menu[hidden] {
+    display: none;
+  }
+  .menu__top {
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--coat-70);
+  }
+  .menu__close {
+    color: var(--coat);
+    padding: 0.8rem 0 0.8rem 1rem;
+  }
+  .menu__list {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .menu__list li {
+    overflow: hidden;
+    border-bottom: 1px solid var(--hair);
+    padding-block: 0.4rem 0.5rem;
+  }
+  .menu__list a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    text-decoration: none;
+  }
+  .menu__txt {
+    display: block;
+    font-family: var(--f-display);
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .menu__list li:last-child .menu__txt {
+    font-style: italic;
+  }
+  .menu__no {
+    color: var(--coat-50);
+    min-width: 4.2em;
+  }
+  .menu__foot a {
+    font-size: 2rem;
+    text-decoration: none;
+  }
+
+  /* ---------- mobile bottom bar ---------- */
+  .bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 120;
+    height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    background: var(--studio);
+    border-top: 1px solid var(--hair);
+  }
+  .bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    text-decoration: none;
+    color: var(--coat);
+    font-weight: 600;
+  }
+  .bar__book {
+    background: var(--claret);
+    color: var(--bone) !important;
+  }
+  @media (min-width: 900px) {
+    .bar {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, onPage, prefersReduced } from '../scripts/motion';
+  import { getLenis } from '../scripts/lenis';
+
+  onPage(() => {
+    const nav = document.querySelector<HTMLElement>('[data-nav]');
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+    const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+    if (!nav || !menu || !openBtn || !closeBtn) return;
+
+    // solid bar once you leave the hero; tuck away while scrolling down
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('is-solid', y > 40);
+      if (!menu.hidden) return;
+      nav.classList.toggle('is-hidden', y > last && y > window.innerHeight * 0.9);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const lines = () => menu.querySelectorAll<HTMLElement>('.menu__list a');
+    const open = () => {
+      menu.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      getLenis()?.stop();
+      if (!prefersReduced()) {
+        gsap.fromTo(
+          lines(),
+          { yPercent: 110 },
+          { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, overwrite: true },
+        );
+      }
+      closeBtn.focus();
+    };
+    const close = (refocus = true) => {
+      menu.hidden = true;
+      openBtn.setAttribute('aria-expanded', 'false');
+      getLenis()?.start();
+      if (refocus) openBtn.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !menu.hidden) close();
+    };
+    const onLink = () => close(false);
+
+    openBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', () => close());
+    menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', onLink));
+    window.addEventListener('keydown', onKey);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKey);
+    };
+  });
+</script>
